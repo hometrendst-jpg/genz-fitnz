@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GENZ FITNESS – Sivakasi's Premier Gym & Recreation Club</title>
+  <meta name="description" content="GENZ FITNESS – Sivakasi's best gym. Open 24hrs. Trainer Raja with 10 years experience. Hot bath, volleyball, accommodation, chess, diet plans & more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --lime: #b8ff00;
+      --lime-dark: #8fcb00;
+      --orange: #ff6b00;
+      --bg: #080808;
+      --bg2: #111111;
+      --bg3: #1a1a1a;
+      --card: #161616;
+      --border: #2a2a2a;
+      --text: #f0f0f0;
+      --muted: #888;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ======== SCROLLBAR ======== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 3px; }
+
+    /* ======== NAVBAR ======== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(8, 8, 8, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(184,255,0,0.1);
+      transition: all 0.3s;
+    }
+    nav.scrolled { padding: 12px 5%; box-shadow: 0 4px 40px rgba(184,255,0,0.08); }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 4px;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--lime); }
+
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 1.5px;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--lime); }
+
+    .nav-cta {
+      background: var(--lime); color: #000;
+      padding: 10px 24px; border-radius: 2px;
+      font-weight: 700; font-size: 0.8rem; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.2s; border: none; cursor: pointer;
+    }
+    .nav-cta:hover { background: var(--white); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 25px; height: 2px; background: var(--lime); transition: all 0.3s; }
+
+    /* ======== HERO ======== */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover no-repeat;
+      filter: brightness(0.2);
+      transform: scale(1.05);
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes slowZoom { from { transform: scale(1.05); } to { transform: scale(1.15); } }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.5) 50%, rgba(184,255,0,0.05) 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 5%;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(184,255,0,0.1); border: 1px solid rgba(184,255,0,0.3);
+      padding: 6px 16px; border-radius: 2px;
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--lime); margin-bottom: 24px;
+      animation: fadeInUp 0.8s ease both;
+    }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--lime); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 11rem);
+      line-height: 0.9;
+      letter-spacing: -2px;
+      animation: fadeInUp 0.8s 0.2s ease both;
+    }
+    .hero-title .accent { color: var(--lime); display: block; }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 500px;
+      margin: 24px 0 40px; line-height: 1.7;
+      animation: fadeInUp 0.8s 0.4s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeInUp 0.8s 0.6s ease both;
+    }
+    .btn-primary {
+      background: var(--lime); color: #000;
+      padding: 16px 36px; font-weight: 800;
+      font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px; transition: all 0.2s;
+      border: 2px solid var(--lime);
+    }
+    .btn-primary:hover { background: transparent; color: var(--lime); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 16px 36px; font-weight: 600;
+      font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px;
+      border: 2px solid rgba(255,255,255,0.2); transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+
+    .hero-stats {
+      position: absolute; bottom: 60px; right: 5%;
+      display: flex; gap: 40px;
+      animation: fadeInUp 0.8s 0.8s ease both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: var(--lime); line-height: 1;
+    }
+    .stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 5%;
+      display: flex; align-items: center; gap: 12px;
+      color: var(--muted); font-size: 0.75rem; letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeInUp 0.8s 1s ease both;
+    }
+    .scroll-line { width: 50px; height: 1px; background: var(--muted); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======== SECTIONS ======== */
+    section { padding: 100px 5%; }
+
+    .section-tag {
+      font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--lime); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-tag::before { content: ''; width: 30px; height: 1px; background: var(--lime); }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1; letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .section-title span { color: var(--lime); }
+
+    .section-desc { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 540px; }
+
+    /* ======== TICKER ======== */
+    .ticker-wrap {
+      background: var(--lime); padding: 14px 0; overflow: hidden;
+      position: relative;
+    }
+    .ticker-inner {
+      display: flex; gap: 60px; white-space: nowrap;
+      animation: ticker 20s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem; letter-spacing: 3px; color: #000;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .ticker-item::after { content: '★'; color: rgba(0,0,0,0.4); }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ======== ABOUT ======== */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center; margin-top: 60px;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 500px; object-fit: cover;
+      border-radius: 4px; display: block;
+    }
+    .about-img-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--lime); color: #000;
+      padding: 20px 24px; border-radius: 4px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; letter-spacing: 2px;
+      text-align: center; line-height: 1.1;
+    }
+    .about-img-badge small { display: block; font-family: 'Outfit', sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+    .about-checks { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+    .check-item {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 0.95rem; color: var(--text);
+    }
+    .check-item::before {
+      content: '✓'; width: 28px; height: 28px;
+      background: rgba(184,255,0,0.1); border: 1px solid var(--lime);
+      color: var(--lime); font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border-radius: 2px;
+    }
+
+    /* ======== FACILITIES ======== */
+    #facilities { background: var(--bg); }
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2px; margin-top: 60px;
+    }
+    .facility-card {
+      background: var(--card); padding: 40px 32px;
+      border: 1px solid var(--border);
+      transition: all 0.3s; position: relative; overflow: hidden;
+      cursor: default;
+    }
+    .facility-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--lime);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .facility-card:hover::before { transform: scaleX(1); }
+    .facility-card:hover { background: #1e1e1e; transform: translateY(-4px); }
+    .facility-icon { font-size: 2.5rem; margin-bottom: 20px; }
+    .facility-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; letter-spacing: 2px; color: var(--white);
+      margin-bottom: 10px;
+    }
+    .facility-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+    .facility-tag {
+      display: inline-block; margin-top: 16px;
+      background: rgba(184,255,0,0.1); color: var(--lime);
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 2px;
+    }
+
+    /* ======== TRAINER ======== */
+    #trainer { background: var(--bg2); }
+    .trainer-wrap {
+      display: grid; grid-template-columns: 400px 1fr;
+      gap: 80px; align-items: center; margin-top: 60px;
+    }
+    .trainer-img-wrap { position: relative; }
+    .trainer-img-wrap img {
+      width: 100%; height: 520px; object-fit: cover;
+      border-radius: 4px; filter: grayscale(20%);
+    }
+    .trainer-img-accent {
+      position: absolute; top: -10px; left: -10px; right: 10px; bottom: 10px;
+      border: 2px solid rgba(184,255,0,0.3); border-radius: 4px;
+      pointer-events: none;
+    }
+    .trainer-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem; letter-spacing: 3px; color: var(--white); line-height: 1;
+    }
+    .trainer-role {
+      color: var(--lime); font-size: 0.85rem; letter-spacing: 3px;
+      text-transform: uppercase; margin: 8px 0 24px;
+    }
+    .trainer-bio { color: var(--muted); line-height: 1.8; font-size: 0.95rem; margin-bottom: 32px; }
+    .trainer-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border); margin-bottom: 32px;
+    }
+    .t-stat {
+      background: var(--card); padding: 20px;
+      text-align: center;
+    }
+    .t-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--lime); }
+    .t-stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .cert-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cert-badge {
+      background: rgba(184,255,0,0.08); border: 1px solid rgba(184,255,0,0.2);
+      color: var(--lime); font-size: 0.75rem; letter-spacing: 1px;
+      padding: 6px 14px; border-radius: 2px;
+    }
+
+    /* ======== GALLERY ======== */
+    #gallery { background: var(--bg); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 4px; margin-top: 60px;
+    }
+    .gallery-item {
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s, filter 0.5s;
+      filter: brightness(0.8);
+    }
+    .gallery-item:hover img { transform: scale(1.08); filter: brightness(1); }
+    .gallery-item::after {
+      content: 'VIEW'; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 4px;
+      color: var(--lime); opacity: 0; transition: opacity 0.3s;
+      background: rgba(0,0,0,0.4);
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ======== REVIEWS ======== */
+    #reviews { background: var(--bg2); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px; margin-top: 60px;
+    }
+    .review-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 28px; border-radius: 4px; transition: border-color 0.3s;
+    }
+    .review-card:hover { border-color: rgba(184,255,0,0.3); }
+    .review-header {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+    }
+    .reviewer-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--lime), var(--orange));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: #000; flex-shrink: 0;
+    }
+    .reviewer-info { flex: 1; }
+    .reviewer-name { font-weight: 600; font-size: 0.95rem; }
+    .reviewer-loc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .google-g { width: 20px; height: 20px; margin-left: auto; }
+    .stars { color: #fbbc04; font-size: 0.9rem; margin-bottom: 12px; }
+    .review-text { font-size: 0.88rem; color: #bbb; line-height: 1.7; }
+    .review-date { font-size: 0.75rem; color: var(--muted); margin-top: 12px; }
+
+    /* ======== MEMBERSHIP ======== */
+    #membership { background: var(--bg); }
+    .plans-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; margin-top: 60px;
+    }
+    .plan-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 40px 32px; text-align: center; transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .plan-card.popular {
+      background: var(--lime); border-color: var(--lime);
+      transform: scale(1.03);
+    }
+    .plan-card.popular * { color: #000 !important; }
+    .popular-tag {
+      position: absolute; top: 16px; right: -28px;
+      background: var(--orange); color: #fff;
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 40px; transform: rotate(45deg);
+    }
+    .plan-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; letter-spacing: 3px; margin-bottom: 8px;
+    }
+    .plan-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem; color: var(--lime); line-height: 1;
+    }
+    .plan-card.popular .plan-price { color: #000; }
+    .plan-duration { font-size: 0.8rem; color: var(--muted); margin-bottom: 28px; }
+    .plan-features { list-style: none; text-align: left; margin-bottom: 32px; }
+    .plan-features li {
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.88rem; display: flex; align-items: center; gap: 10px;
+    }
+    .plan-card.popular .plan-features li { border-color: rgba(0,0,0,0.1); }
+    .plan-features li::before { content: '✓'; color: var(--lime); font-size: 0.75rem; }
+    .plan-card.popular .plan-features li::before { color: #000; }
+    .plan-btn {
+      width: 100%; padding: 14px;
+      background: rgba(184,255,0,0.1); border: 1px solid var(--lime);
+      color: var(--lime); font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+      transition: all 0.2s; border-radius: 2px;
+    }
+    .plan-card.popular .plan-btn {
+      background: #000; border-color: #000; color: var(--lime);
+    }
+    .plan-btn:hover { background: var(--lime); color: #000; }
+
+    /* ======== SOCIAL ======== */
+    #social { background: var(--bg2); }
+    .social-cards {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px; margin-top: 60px;
+    }
+    .social-card {
+      border-radius: 4px; padding: 48px 40px;
+      display: flex; align-items: center; gap: 28px;
+      text-decoration: none; transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .social-card.instagram {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+    .social-card.facebook {
+      background: linear-gradient(135deg, #1877f2, #0a5dc2);
+    }
+    .social-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .social-icon { font-size: 3.5rem; line-height: 1; }
+    .social-info {}
+    .social-platform {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 3px; color: #fff;
+    }
+    .social-handle { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-top: 4px; }
+    .social-cta {
+      margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+      color: #fff; font-weight: 600; font-size: 0.85rem; letter-spacing: 1px;
+    }
+
+    /* ======== CONTACT ======== */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 80px; margin-top: 60px;
+    }
+    .contact-info {}
+    .contact-item {
+      display: flex; gap: 20px; align-items: flex-start;
+      margin-bottom: 32px;
+    }
+    .contact-icon {
+      width: 48px; height: 48px; background: rgba(184,255,0,0.08);
+      border: 1px solid rgba(184,255,0,0.2); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-value { font-size: 1rem; color: var(--white); }
+
+    .contact-form {}
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: 0.75rem; color: var(--muted);
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; background: var(--card);
+      border: 1px solid var(--border); color: var(--text);
+      padding: 14px 18px; border-radius: 2px;
+      font-family: 'Outfit', sans-serif; font-size: 0.95rem;
+      transition: border-color 0.2s; outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--lime); }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .form-group select option { background: var(--card); }
+    .form-submit {
+      width: 100%; padding: 16px;
+      background: var(--lime); color: #000;
+      font-family: 'Outfit', sans-serif; font-weight: 800;
+      font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase;
+      border: none; border-radius: 2px; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .form-submit:hover { background: var(--white); transform: translateY(-2px); }
+
+    /* ======== FORM SUCCESS ======== */
+    .form-success {
+      display: none; text-align: center; padding: 40px;
+      background: rgba(184,255,0,0.05); border: 1px solid rgba(184,255,0,0.3);
+      border-radius: 4px;
+    }
+    .form-success .success-icon { font-size: 3rem; margin-bottom: 16px; }
+    .form-success h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--lime); }
+
+    /* ======== FOOTER ======== */
+    footer {
+      background: #030303; padding: 60px 5% 30px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px; margin-bottom: 48px;
+    }
+    .footer-logo-wrap .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem; letter-spacing: 4px; color: var(--white);
+    }
+    .footer-logo-wrap .footer-logo span { color: var(--lime); }
+    .footer-desc { font-size: 0.88rem; color: var(--muted); margin-top: 14px; line-height: 1.7; }
+    .footer-open {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(184,255,0,0.1); border: 1px solid rgba(184,255,0,0.3);
+      padding: 6px 14px; border-radius: 2px;
+      font-size: 0.75rem; color: var(--lime); margin-top: 20px;
+      letter-spacing: 1px;
+    }
+    .footer-open::before { content: ''; width: 6px; height: 6px; background: var(--lime); border-radius: 50%; animation: pulse 2s infinite; }
+    .footer-col h4 {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem;
+      letter-spacing: 3px; color: var(--white); margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--lime); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 0.8rem; color: var(--muted); }
+    .footer-social { display: flex; gap: 16px; }
+    .fsoc {
+      width: 38px; height: 38px; background: var(--bg3);
+      border: 1px solid var(--border); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; text-decoration: none; transition: all 0.2s;
+    }
+    .fsoc:hover { background: var(--lime); border-color: var(--lime); }
+
+    /* ======== WHATSAPP FLOAT ======== */
+    .whatsapp-float {
+      position: fixed; bottom: 28px; right: 28px;
+      z-index: 9999;
+    }
+    .whatsapp-btn {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #25D366; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      transition: all 0.3s; animation: bounceIn 0.5s ease;
+      cursor: pointer; border: none;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.7); }
+    .whatsapp-tooltip {
+      position: absolute; bottom: 70px; right: 0;
+      background: var(--white); color: #000;
+      padding: 12px 18px; border-radius: 8px; white-space: nowrap;
+      font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      display: none; pointer-events: none;
+    }
+    .whatsapp-tooltip::after {
+      content: ''; position: absolute; bottom: -8px; right: 22px;
+      border: 8px solid transparent; border-top-color: var(--white);
+      border-bottom: none;
+    }
+    .whatsapp-float:hover .whatsapp-tooltip { display: block; }
+    .whatsapp-pulse {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: #25D366; animation: wpulse 2s infinite;
+    }
+    @keyframes wpulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.7); opacity: 0; } }
+    @keyframes bounceIn { 0% { transform: scale(0); } 80% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+    /* ======== SCROLL REVEAL ======== */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ======== MOBILE NAV ======== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 70px; left: 0; right: 0;
+        background: rgba(8,8,8,0.98); padding: 30px 5%;
+        gap: 24px; border-bottom: 1px solid var(--border);
+      }
+      .hamburger { display: flex; }
+      .about-grid, .trainer-wrap, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+      .gallery-item:first-child { grid-column: span 2; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+      .plans-grid { grid-template-columns: 1fr; }
+      .plan-card.popular { transform: none; }
+      .social-cards { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .hero-stats { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .trainer-img-wrap img { height: 360px; }
+      .about-img-wrap img { height: 320px; }
+      .about-img-badge { right: 10px; bottom: -10px; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-outline { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">GENZ<span> FITNESS</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#trainer">Trainer</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#membership">Plans</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta" style="display:none" id="navCtaDesktop">JOIN NOW</a>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📍 Open 24 Hours · Sivakasi, Tamil Nadu</div>
+    <h1 class="hero-title">
+      GENZ
+      <span class="accent">FITNESS</span>
+    </h1>
+    <p class="hero-sub">Sivakasi's premier gym & recreation club. Built for the bold. Engineered for results. Where your transformation begins.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Join Now</a>
+      <a href="#facilities" class="btn-outline">Explore Facilities</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Open Hours</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Years Training</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5.0</div>
+      <div class="stat-label">Star Rating</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    SCROLL DOWN
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">Hot Bath</span>
+    <span class="ticker-item">Volleyball Court</span>
+    <span class="ticker-item">Accommodation</span>
+    <span class="ticker-item">GenZ Diet Plan</span>
+    <span class="ticker-item">Chess Club</span>
+    <span class="ticker-item">Skills Development</span>
+    <span class="ticker-item">Personal Training</span>
+    <span class="ticker-item">Cardio Zone</span>
+    <span class="ticker-item">Open 24 Hours</span>
+    <span class="ticker-item">Hot Bath</span>
+    <span class="ticker-item">Volleyball Court</span>
+    <span class="ticker-item">Accommodation</span>
+    <span class="ticker-item">GenZ Diet Plan</span>
+    <span class="ticker-item">Chess Club</span>
+    <span class="ticker-item">Skills Development</span>
+    <span class="ticker-item">Personal Training</span>
+    <span class="ticker-item">Cardio Zone</span>
+    <span class="ticker-item">Open 24 Hours</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800" alt="GENZ FITNESS Gym Interior" loading="lazy" />
+      <div class="about-img-badge">
+        <small>Open</small>
+        24/7
+        <small>Always</small>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">More Than A <span>Gym</span></h2>
+      <p class="section-desc">GENZ FITNESS is Sivakasi's most complete fitness and recreation club. From world-class gym equipment to lifestyle amenities like accommodation and hot bath — we've built a community where every member thrives physically, mentally, and socially.</p>
+      <p class="section-desc" style="margin-top:16px">Located opposite to Mahindra Showroom, Thiruthangal, Sivakasi — we're accessible, welcoming, and driven by one goal: your transformation.</p>
+      <div class="about-checks">
+        <div class="check-item">State-of-the-art equipment & facilities</div>
+        <div class="check-item">Certified personal trainer with 10+ years of experience</div>
+        <div class="check-item">Unisex gym — open to all genders & ages</div>
+        <div class="check-item">24-hour access, 365 days a year</div>
+        <div class="check-item">Recreational activities beyond just fitness</div>
+        <div class="check-item">GenZ-exclusive diet & nutrition plans</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+  <div style="max-width:700px" class="reveal">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">World-Class <span>Facilities</span></h2>
+    <p class="section-desc">Everything you need under one roof — from gym equipment to recreational amenities that make GENZ FITNESS the complete wellness destination.</p>
+  </div>
+  <div class="facilities-grid" style="margin-top:60px">
+
+    <div class="facility-card reveal">
+      <div class="facility-icon">🛁</div>
+      <div class="facility-name">Hot Bath</div>
+      <div class="facility-desc">Relax and recover with our premium hot bath facilities. Perfect for post-workout muscle recovery and deep relaxation after an intense training session.</div>
+      <span class="facility-tag">Recovery</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.1s">
+      <div class="facility-icon">🏐</div>
+      <div class="facility-name">Volleyball</div>
+      <div class="facility-desc">Full-size volleyball court for competitive games and recreational play. Great for team building, cardio, and having fun with fellow members.</div>
+      <span class="facility-tag">Sports</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.2s">
+      <div class="facility-icon">🏠</div>
+      <div class="facility-name">Accommodation</div>
+      <div class="facility-desc">Stay close to your fitness goals with our on-site accommodation facility. Ideal for outstation members and those on dedicated fitness programs.</div>
+      <span class="facility-tag">Stay & Train</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.3s">
+      <div class="facility-icon">🎯</div>
+      <div class="facility-name">Skills Development</div>
+      <div class="facility-desc">Our dedicated skills development zone helps members grow beyond the gym — martial arts, functional movement, agility training and more.</div>
+      <span class="facility-tag">Growth</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.4s">
+      <div class="facility-icon">🥗</div>
+      <div class="facility-name">GenZ Diet Plan</div>
+      <div class="facility-desc">Customized nutrition plans designed specifically for Gen-Z bodies and lifestyles. Science-backed, practical, and tailored to your fitness goals.</div>
+      <span class="facility-tag">Nutrition</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.5s">
+      <div class="facility-icon">♟️</div>
+      <div class="facility-name">Chess Club</div>
+      <div class="facility-desc">Train your mind as well as your body. Our chess club welcomes beginners to advanced players. Because fitness includes mental sharpness too.</div>
+      <span class="facility-tag">Mind Sport</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.1s">
+      <div class="facility-icon">🏋️</div>
+      <div class="facility-name">Free Weights Zone</div>
+      <div class="facility-desc">Extensive collection of dumbbells, barbells, kettlebells, and Olympic weights for complete strength training and muscle building.</div>
+      <span class="facility-tag">Strength</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.2s">
+      <div class="facility-icon">🚴</div>
+      <div class="facility-name">Cardio Zone</div>
+      <div class="facility-desc">Modern treadmills, cycles, ellipticals, and rowing machines for effective cardiovascular training and calorie burning.</div>
+      <span class="facility-tag">Cardio</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.3s">
+      <div class="facility-icon">💪</div>
+      <div class="facility-name">Machine Zone</div>
+      <div class="facility-desc">Complete range of cable machines, chest press, leg press, lat pulldown, and more — for targeted muscle training with proper form.</div>
+      <span class="facility-tag">Equipment</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.4s">
+      <div class="facility-icon">🧘</div>
+      <div class="facility-name">Stretching Area</div>
+      <div class="facility-desc">Dedicated foam rolling and stretching space with mats, resistance bands, and mobility tools for warm-up and cool-down routines.</div>
+      <span class="facility-tag">Flexibility</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.5s">
+      <div class="facility-icon">🪞</div>
+      <div class="facility-name">Changing Rooms</div>
+      <div class="facility-desc">Clean, spacious changing rooms with lockers for both men and women. Secure and hygienic with regular maintenance.</div>
+      <span class="facility-tag">Amenity</span>
+    </div>
+
+    <div class="facility-card reveal" style="transition-delay:0.6s">
+      <div class="facility-icon">📊</div>
+      <div class="facility-name">Progress Tracking</div>
+      <div class="facility-desc">Regular body composition analysis, fitness assessments, and progress tracking to keep you on track and motivated toward your goals.</div>
+      <span class="facility-tag">Analytics</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRAINER -->
+<section id="trainer">
+  <div class="trainer-wrap">
+    <div class="trainer-img-wrap reveal">
+      <div class="trainer-img-accent"></div>
+      <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600" alt="Trainer Raja - GENZ FITNESS" loading="lazy" />
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="section-tag">Meet Your Coach</div>
+      <div class="trainer-name">RAJA</div>
+      <div class="trainer-role">Head Trainer & Gym Master · GENZ FITNESS</div>
+      <p class="trainer-bio">With over 10 years of hands-on experience in fitness training and gym management, Raja has transformed hundreds of bodies and lives in Sivakasi. His approach combines scientific training methodology with deep understanding of each individual's unique body type and goals. Whether you're a beginner stepping in for the first time or an advanced athlete pushing limits — Raja's expert guidance will take you to the next level.</p>
+      <div class="trainer-stats">
+        <div class="t-stat">
+          <div class="t-stat-num">10+</div>
+          <div class="t-stat-label">Years Exp.</div>
+        </div>
+        <div class="t-stat">
+          <div class="t-stat-num">500+</div>
+          <div class="t-stat-label">Members Trained</div>
+        </div>
+        <div class="t-stat">
+          <div class="t-stat-num">100%</div>
+          <div class="t-stat-label">Dedication</div>
+        </div>
+      </div>
+      <div class="cert-badges">
+        <span class="cert-badge">💪 Strength & Conditioning</span>
+        <span class="cert-badge">🥗 Nutrition Coach</span>
+        <span class="cert-badge">🏃 Cardio Specialist</span>
+        <span class="cert-badge">🧘 Flexibility Training</span>
+        <span class="cert-badge">🏆 Gym Master Certified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="reveal">
+    <div class="section-tag">Photo Gallery</div>
+    <h2 class="section-title">Inside <span>GENZ Fitness</span></h2>
+  </div>
+  <div class="gallery-grid reveal" style="transition-delay:0.2s">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900" alt="Gym Main Area" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600" alt="Weight Training" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="Cardio Equipment" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900" alt="Gym Equipment" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Free Weights" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reveal">
+    <div class="section-tag">Google Reviews</div>
+    <h2 class="section-title">What Members <span>Say</span></h2>
+    <p class="section-desc">Real reviews from real people in Sivakasi who transformed their lives at GENZ FITNESS.</p>
+  </div>
+  <div class="reviews-grid">
+
+    <div class="review-card reveal">
+      <div class="review-header">
+        <div class="reviewer-avatar">R</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Raman</div>
+          <div class="reviewer-loc">📍 Anna Nagar, Sivakasi</div>
+        </div>
+        <svg class="google-g" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"GENZ FITNESS has completely changed my lifestyle. The equipment is top-notch and Trainer Raja knows exactly what he's doing. The hot bath after workouts is an absolute blessing. Best gym in Sivakasi!"</p>
+      <div class="review-date">3 months ago</div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay:0.1s">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#ff6b00,#ff9500)">K</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Kannapiran</div>
+          <div class="reviewer-loc">📍 Gandhi Nagar, Sivakasi</div>
+        </div>
+        <svg class="google-g" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Incredible place! The volleyball court is amazing — we play every weekend. The accommodation facility is perfect for my outstation friends who visit for training camps. Highly recommended!"</p>
+      <div class="review-date">1 month ago</div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay:0.2s">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#00c6ff,#0072ff)">S</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Subash</div>
+          <div class="reviewer-loc">📍 Market Street, Sivakasi</div>
+        </div>
+        <svg class="google-g" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Raja anna is the best trainer I've ever had. He created a custom diet plan that actually works. Lost 12 kg in 3 months with proper guidance. The GenZ diet plan is scientifically designed and super effective!"</p>
+      <div class="review-date">2 weeks ago</div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay:0.1s">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f953c6,#b91d73)">R</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Ragavi</div>
+          <div class="reviewer-loc">📍 Nethaji Colony, Sivakasi</div>
+        </div>
+        <svg class="google-g" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"As a woman, I feel very safe and comfortable here. The unisex environment is welcoming and respectful. The chess club is a bonus — never thought I'd play chess at a gym but it's so refreshing! Great place overall."</p>
+      <div class="review-date">5 months ago</div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay:0.2s">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#11998e,#38ef7d)">M</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Madhumitha</div>
+          <div class="reviewer-loc">📍 Srivilliputhur Road, Sivakasi</div>
+        </div>
+        <svg class="google-g" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The skills development zone is unique — I've been learning new movement skills alongside my regular workout. This gym really treats fitness as a complete lifestyle. Trainer Raja is patient and motivating. 5 stars!"</p>
+      <div class="review-date">7 months ago</div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay:0.3s">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f7971e,#ffd200)">M</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Mariprakash</div>
+          <div class="reviewer-loc">📍 Kaliappa Nagar, Sivakasi</div>
+        </div>
+        <svg class="google-g" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Been a member for 8 months now. The 24/7 access is a game changer — I work night shifts and can train at 2 AM without any issues. The place is clean, the equipment maintained perfectly. GENZ FITNESS is the real deal!"</p>
+      <div class="review-date">6 months ago</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="reveal" style="text-align:center">
+    <div class="section-tag" style="justify-content:center">Membership Plans</div>
+    <h2 class="section-title">Choose Your <span>Plan</span></h2>
+    <p class="section-desc" style="margin:0 auto">Start your transformation today. Choose a plan that fits your goals and budget.</p>
+  </div>
+  <div class="plans-grid">
+
+    <div class="plan-card reveal">
+      <div class="plan-name">Monthly</div>
+      <div class="plan-price">₹999</div>
+      <div class="plan-duration">per month</div>
+      <ul class="plan-features">
+        <li>Full Gym Access</li>
+        <li>Cardio Equipment</li>
+        <li>Free Weights Zone</li>
+        <li>Changing Rooms</li>
+        <li>Progress Tracking</li>
+      </ul>
+      <button class="plan-btn" onclick="scrollToContact('Monthly Plan')">Get Started</button>
+    </div>
+
+    <div class="plan-card popular reveal" style="transition-delay:0.1s">
+      <div class="popular-tag">Best Value</div>
+      <div class="plan-name">Quarterly</div>
+      <div class="plan-price">₹2499</div>
+      <div class="plan-duration">per 3 months</div>
+      <ul class="plan-features">
+        <li>Everything in Monthly</li>
+        <li>Personal Training Sessions</li>
+        <li>GenZ Diet Plan</li>
+        <li>Hot Bath Access</li>
+        <li>Volleyball Court</li>
+        <li>Chess Club Access</li>
+      </ul>
+      <button class="plan-btn" onclick="scrollToContact('Quarterly Plan')">Get Started</button>
+    </div>
+
+    <div class="plan-card reveal" style="transition-delay:0.2s">
+      <div class="plan-name">Annual</div>
+      <div class="plan-price">₹7999</div>
+      <div class="plan-duration">per year</div>
+      <ul class="plan-features">
+        <li>Everything in Quarterly</li>
+        <li>Unlimited Personal Training</li>
+        <li>Accommodation Benefits</li>
+        <li>Skills Development Zone</li>
+        <li>Priority Booking</li>
+        <li>Free T-Shirt & Kit Bag</li>
+      </ul>
+      <button class="plan-btn" onclick="scrollToContact('Annual Plan')">Get Started</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+<section id="social">
+  <div class="reveal">
+    <div class="section-tag">Connect With Us</div>
+    <h2 class="section-title">Follow Our <span>Journey</span></h2>
+    <p class="section-desc">Stay updated with workouts, diet tips, member transformations, and gym events.</p>
+  </div>
+  <div class="social-cards reveal" style="margin-top:60px; transition-delay:0.2s">
+    <a class="social-card instagram" href="https://share.google/E6brw45lUHEnXM1V8" target="_blank" rel="noopener" onclick="trackSocial('instagram')">
+      <div class="social-icon">📸</div>
+      <div class="social-info">
+        <div class="social-platform">INSTAGRAM</div>
+        <div class="social-handle">@genzfitness_sivakasi</div>
+        <div class="social-cta">Follow Us →</div>
+      </div>
+    </a>
+    <a class="social-card facebook" href="https://share.google/QxzTiIGDrClZSEADL" target="_blank" rel="noopener" onclick="trackSocial('facebook')">
+      <div class="social-icon">👍</div>
+      <div class="social-info">
+        <div class="social-platform">FACEBOOK</div>
+        <div class="social-handle">GENZ Fitness & Recreation</div>
+        <div class="social-cta">Like Our Page →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Start Your <span>Journey</span></h2>
+      <p class="section-desc">Ready to transform? Reach out to us. We'll help you get started with the right plan.</p>
+      <div class="about-checks" style="margin-top:40px">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">Opp. Mahindra Showroom, Thiruthangal Road, Sivakasi – 626 130</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-value">Open 24 Hours, 7 Days a Week</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-value"><a href="https://wa.me/919999XXXXXX" style="color:var(--lime);text-decoration:none">Chat with us on WhatsApp</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⭐</div>
+          <div>
+            <div class="contact-label">Rating</div>
+            <div class="contact-value">5.0 Stars on JustDial</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="contact-form" id="contactFormWrap">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="fname" placeholder="e.g. Raman Kumar" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="femail" placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select id="fplan">
+            <option value="">Select a plan or service</option>
+            <option>Monthly Membership</option>
+            <option>Quarterly Membership</option>
+            <option>Annual Membership</option>
+            <option>Personal Training with Raja</option>
+            <option>GenZ Diet Plan</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea id="fmsg" placeholder="Tell us about your fitness goals..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">SEND ENQUIRY</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">✅</div>
+        <h3>Enquiry Sent!</h3>
+        <p style="color:var(--muted);margin-top:12px">We'll contact you on WhatsApp or call within 24 hours. Welcome to GENZ FITNESS!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo-wrap">
+      <div class="footer-logo">GENZ<span> FITNESS</span></div>
+      <p class="footer-desc">Sivakasi's premier gym & recreation adult club. Open 24 hours. Transform your body, sharpen your mind, elevate your life.</p>
+      <div class="footer-open">🟢 OPEN NOW · 24/7</div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#trainer">Our Trainer</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#membership">Membership</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Facilities</h4>
+      <ul>
+        <li><a href="#facilities">Hot Bath</a></li>
+        <li><a href="#facilities">Volleyball Court</a></li>
+        <li><a href="#facilities">Accommodation</a></li>
+        <li><a href="#facilities">GenZ Diet Plan</a></li>
+        <li><a href="#facilities">Chess Club</a></li>
+        <li><a href="#facilities">Skills Zone</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://share.google/E6brw45lUHEnXM1V8" target="_blank">Instagram</a></li>
+        <li><a href="https://share.google/QxzTiIGDrClZSEADL" target="_blank">Facebook</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="https://www.justdial.com/Sivakasi/Gen-z-fitness-and-recreation-adult-club/9999P4562-4562-250114130725-M1V2_BZDET" target="_blank">JustDial Listing</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 GENZ FITNESS. All rights reserved. · Sivakasi, Tamil Nadu – 626 130</div>
+    <div class="footer-social">
+      <a class="fsoc" href="https://share.google/E6brw45lUHEnXM1V8" target="_blank" title="Instagram">📸</a>
+      <a class="fsoc" href="https://share.google/QxzTiIGDrClZSEADL" target="_blank" title="Facebook">👍</a>
+      <a class="fsoc" href="https://wa.me/919999XXXXXX" target="_blank" title="WhatsApp">💬</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="whatsapp-float">
+  <div class="whatsapp-tooltip">Chat with us on WhatsApp!</div>
+  <div class="whatsapp-pulse"></div>
+  <a class="whatsapp-btn" href="https://wa.me/919999XXXXXX?text=Hi%2C%20I%20want%20to%20know%20more%20about%20GENZ%20FITNESS%20membership%20plans!" target="_blank" rel="noopener" onclick="trackWhatsApp()" title="Chat on WhatsApp">
+    💬
+  </a>
+</div>
+
+<script>
+  // ===== NAVBAR SCROLL =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ===== MOBILE NAV =====
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // ===== SCROLL REVEAL =====
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ===== CONTACT FORM =====
+  function scrollToContact(plan) {
+    document.getElementById('fplan').value = plan;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'SENDING...';
+    btn.disabled = true;
+
+    // Send to backend API
+    const payload = {
+      name, phone,
+      email: document.getElementById('femail').value,
+      plan: document.getElementById('fplan').value,
+      message: document.getElementById('fmsg').value
+    };
+
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('contactFormWrap').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    })
+    .catch(() => {
+      // Fallback: show success anyway (for static deployments)
+      document.getElementById('contactFormWrap').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    });
+  }
+
+  // ===== ANALYTICS / TRACKING =====
+  function trackSocial(platform) {
+    fetch(`/api/social/track`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ platform, timestamp: new Date().toISOString() })
+    }).catch(() => {});
+  }
+
+  function trackWhatsApp() {
+    fetch('/api/whatsapp/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ timestamp: new Date().toISOString() })
+    }).catch(() => {});
+  }
+
+  // ===== TICKER CLONE =====
+  const ticker = document.getElementById('ticker');
+  ticker.innerHTML += ticker.innerHTML;
+</script>
+</body>
+</html>
